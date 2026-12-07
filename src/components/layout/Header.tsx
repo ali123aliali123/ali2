@@ -14,7 +14,14 @@ export function Header() {
   const solid = !overHero || scrolled;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    // The pinned cinematic hero keeps the header transparent over the footage.
+    const onScroll = () => {
+      const hero = document.getElementById("hero");
+      const heroPinned = hero
+        ? hero.getBoundingClientRect().bottom >= window.innerHeight - 1
+        : false;
+      setScrolled(window.scrollY > 24 && !heroPinned);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);

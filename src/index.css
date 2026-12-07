@@ -126,6 +126,15 @@
   }
 }
 
+@keyframes hero-loader {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(320%);
+  }
+}
+
 @keyframes hero-zoom {
   from {
     transform: scale(1.045);
