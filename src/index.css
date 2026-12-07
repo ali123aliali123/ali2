@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c5a059;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: #c5a059;
+    color: #0a1128;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.28em];
+  }
+
+  .hairline {
+    border-color: rgba(10, 17, 40, 0.1);
+  }
+
+  .hairline-light {
+    border-color: rgba(249, 247, 242, 0.16);
+  }
+
+  .text-shadow-hero {
+    text-shadow: 0 2px 30px rgba(5, 7, 10, 0.35);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-image {
+    animation: hero-zoom 1.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .img-reveal img {
+    transform: scale(1.08);
+    filter: blur(8px);
+    transition:
+      transform 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 1.2s ease-out;
+  }
+
+  .reveal.is-in .reveal-media img,
+  .reveal.is-in img.zoom-in {
+    transform: scale(1);
+    filter: blur(0);
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Card metadata reveals on hover only where a pointer can hover;
+     touch devices always show it. */
+  .card-meta {
+    transition:
+      opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card-meta:not(.card-meta-static) {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .group:hover .card-meta,
+    .group:focus-within .card-meta {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.045);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
